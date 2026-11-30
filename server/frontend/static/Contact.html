@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Best Cars</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+
+    <style>
+        .contact-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            background-color: white;
+        }
+
+        .contact-header {
+            background-color: darkturquoise;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .contact-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .contact-details {
+            padding: 15px;
+        }
+
+        .contact-details h3 {
+            color: #008b8b;
+            margin-top: 20px;
+        }
+
+        .contact-footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #555;
+        }
+
+        @media (max-width: 700px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light"
+         style="background-color:darkturquoise; height:1in;">
+
+        <div class="container-fluid">
+            <h2 style="padding-right:5%;">Dealerships</h2>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarText"
+                    aria-controls="navbarText"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarText">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           style="font-size:larger;"
+                           href="/">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           style="font-size:larger;"
+                           href="/about/">About Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                           style="font-size:larger;"
+                           aria-current="page"
+                           href="/contact">Contact Us</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="contact-container">
+
+        <div class="contact-header">
+            <h1>Contact Us</h1>
+            <p>
+                Have a question? Our team of Kevins is here to help!
+            </p>
+        </div>
+
+        <div class="contact-content">
+
+            <div>
+                <img class="contact-image"
+                     src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1000"
+                     alt="Premium vehicle at Best Cars dealership">
+
+                <h3 style="margin-top:20px; text-align:center;">
+                    Best Cars Dealership
+                </h3>
+
+                <p style="text-align:center;">
+                    Three Kevins. One dealership. Endless possibilities.
+                </p>
+            </div>
+
+            <div class="contact-details">
+
+                <h2>Get in Touch</h2>
+
+                <p>
+                    Whether you are looking for a new vehicle,
+                    scheduling a test drive, or requesting customer
+                    support, we would love to hear from you.
+                </p>
+
+                <h3>Our Address</h3>
+
+                <p>
+                    Best Cars Dealership<br>
+                    123 Kevin Boulevard<br>
+                    Kansas City, KS 66101<br>
+                    United States
+                </p>
+
+                <h3>Phone</h3>
+
+                <p>
+                    <a href="tel:+19135550123">
+                        +1 (913) 555-0123
+                    </a>
+                </p>
+
+                <h3>Email</h3>
+
+                <p>
+                    General inquiries:
+                    <a href="mailto:kevin@example.com">
+                        kevin@example.com
+                    </a>
+                    <br>
+
+                    Sales:
+                    <a href="mailto:alsokevin@example.com">
+                        alsokevin@example.com
+                    </a>
+                    <br>
+
+                    Customer support:
+                    <a href="mailto:anotherkevin@example.com">
+                        anotherkevin@example.com
+                    </a>
+                </p>
+
+                <h3>Opening Hours</h3>
+
+                <p>
+                    Monday - Friday: 9:00 AM - 6:00 PM<br>
+                    Saturday: 10:00 AM - 4:00 PM<br>
+                    Sunday: Closed
+                </p>
+
+            </div>
+        </div>
+
+        <div class="contact-footer">
+            <p>
+                &copy; 2026 Best Cars Dealership.
+                All rights reserved.
+            </p>
+
+            <small>
+                This is a fictional dealership created for an
+                educational project. All contact details are fictional.
+            </small>
+        </div>
+
+    </div>
+
+</body>
+</html>
