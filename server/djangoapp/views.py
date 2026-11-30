@@ -12,14 +12,13 @@ import logging
 import json
 from django.views.decorators.csrf import csrf_exempt
 
-# from .populate import initiate
+from .models import CarMake, CarModel
+from .populate import initiate
 
 
 # Get an instance of a logger
 logger = logging.getLogger(__name__)
 
-
-# Create your views here.
 
 # Create a login view to handle sign in request
 @csrf_exempt
@@ -48,8 +47,6 @@ def logout_request(request):
 # Create a registration view to handle sign up request
 @csrf_exempt
 def registration(request):
-
-    # Load JSON data from the request body
     data = json.loads(request.body)
 
     username = data['userName']
@@ -61,17 +58,13 @@ def registration(request):
     username_exist = False
 
     try:
-        # Check if user already exists
         User.objects.get(username=username)
         username_exist = True
 
     except User.DoesNotExist:
         logger.debug("{} is new user".format(username))
 
-    # If it is a new user
     if not username_exist:
-
-        # Create user in auth_user table
         user = User.objects.create_user(
             username=username,
             first_name=first_name,
@@ -80,7 +73,6 @@ def registration(request):
             email=email
         )
 
-        # Log in the newly registered user
         login(request, user)
 
         data = {
@@ -91,13 +83,32 @@ def registration(request):
         return JsonResponse(data)
 
     else:
-
         data = {
             "userName": username,
             "error": "Already Registered"
         }
 
         return JsonResponse(data)
+
+
+# Get the list of car makes and models
+def get_cars(request):
+    count = CarMake.objects.filter().count()
+    print(count)
+
+    if count == 0:
+        initiate()
+
+    car_models = CarModel.objects.select_related('car_make')
+    cars = []
+
+    for car_model in car_models:
+        cars.append({
+            "CarModel": car_model.name,
+            "CarMake": car_model.car_make.name
+        })
+
+    return JsonResponse({"CarModels": cars})
 
 
 # Update the get_dealerships view
